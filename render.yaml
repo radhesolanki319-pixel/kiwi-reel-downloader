@@ -1,0 +1,8 @@
+services:
+  - type: web
+    name: kiwi-reel-downloader
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /health
+    autoDeploy: true
