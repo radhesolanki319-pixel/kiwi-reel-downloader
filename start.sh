@@ -12,4 +12,4 @@ if ! pgrep -f "cloudflared tunnel --url http://127.0.0.1:8765" >/dev/null; then
   nohup ~/workspace/tools/cloudflared tunnel --url http://127.0.0.1:8765 > tunnel.log 2>&1 &
   sleep 8
 fi
-grep -o "https://[a-z0-9-]*\.trycloudflare\.com" tunnel.log | tail -1
+grep -o "https://[a-z0-9-]*\.trycloudflare\.com" tunnel.log | grep -v api.trycloudflare | tail -1
