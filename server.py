@@ -36,7 +36,7 @@ button:disabled{opacity:.55}
 <p>Instagram reel ya YouTube Shorts/video ka link daalo, Download dabao. Video phone me save ho jayega.</p>
 <input id="url" type="url" inputmode="url" placeholder="Link yaha chipkao (paste karo)">
 <select id="q">
-<option value="best">Achhi quality (badi file)</option>
+<option value="best">Full quality (sabse achhi, badi file)</option>
 <option value="small">Chhoti file (720p tak, jaldi)</option>
 </select>
 <button id="btn" onclick="go()">⬇️ Download karo</button>
@@ -106,11 +106,14 @@ class H(BaseHTTPRequestHandler):
         if not LOCK.acquire(blocking=False):
             self.send_text(429, "Ek download pehle se chal raha hai, thodi der ruko"); return
         try:
+            # Full quality: sabse badi resolution, fir fps,
+            # fir bitrate — quality ghata kar nahi.
             fmt = ("bv*[height<=720]+ba/b[height<=720]/b" if quality == "small"
                    else "bv*+ba/b")
             with tempfile.TemporaryDirectory(dir=DLDIR) as td:
-                cmd = [YTDLP, "--no-playlist", "--max-filesize", "300M",
+                cmd = [YTDLP, "--no-playlist", "--max-filesize", "500M",
                        "--socket-timeout", "30", "-f", fmt,
+                       "--format-sort", "res,fps,vbr,abr",
                        "--merge-output-format", "mp4",
                        "-o", os.path.join(td, "%(title).80s.%(ext)s"), url]
                 p = subprocess.run(cmd, capture_output=True, text=True, timeout=300)
